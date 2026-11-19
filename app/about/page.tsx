@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
-import { Zap, ShieldCheck, HeartHandshake, ArrowRight, MapPin, Globe } from "lucide-react";
+import { Zap, ShieldCheck, HeartHandshake, ArrowRight, MapPin, Globe, Building2 } from "lucide-react";
 import AnimatedSection from "../components/AnimatedSection";
 import Footer from "../components/Footer";
 import Services from "../components/Services";
@@ -85,7 +85,7 @@ const differentiators = [
 ];
 
 const teamPeople = [
-  { photo: "/ANILBOGIE.png", name: "Anil Garg", designation: "Director", featured: true },
+  { photo: "/ANILBOGIE.png", name: "Anil Aggarwal (Garg)", designation: "Director", featured: true },
   { photo: "/MADHUBOGIE.png", name: "Madhu Garg", designation: "Director", featured: true },
   {
     photo: "/ANJALI%20BOGIE.png",
@@ -290,6 +290,60 @@ export default function AboutPage() {
                 </AnimatedSection>
               ))}
             </div>
+          </div>
+        </section>
+
+        <section className="pb-24">
+          <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
+            <AnimatedSection className="text-center">
+              <p className="text-sm font-semibold uppercase tracking-wide text-primary">
+                Our Sister Company
+              </p>
+            </AnimatedSection>
+
+            <AnimatedSection className="mt-8">
+              <div className="flex flex-col items-center gap-5 rounded-3xl bg-white p-8 text-center shadow-sm ring-1 ring-neutral-100 sm:flex-row sm:items-start sm:text-left">
+                <div
+                  className="flex h-14 w-14 flex-shrink-0 items-center justify-center rounded-2xl bg-primary-light text-primary"
+                  aria-hidden="true"
+                >
+                  <Building2 size={26} />
+                </div>
+                <div>
+                  <h2 className="text-lg font-bold text-neutral-900">
+                    Aggarwal Publicity &amp; Marketing Pvt. Ltd.
+                  </h2>
+                  <p className="mt-2 text-sm text-neutral-600">
+                    Aggarwal Publicity &amp; Marketing Pvt. Ltd. is a chemical distribution
+                    and trading company serving businesses since 1994, and a sister concern
+                    of Bogie AI Technologies Pvt. Ltd.
+                  </p>
+                  <div className="mt-4 flex items-center justify-center gap-3 sm:justify-start">
+                    <div className="relative h-10 w-10 flex-shrink-0 overflow-hidden rounded-full ring-2 ring-neutral-50 shadow-sm">
+                      <Image
+                        src="/ANILBOGIE.png"
+                        alt="Anil Aggarwal (Garg), Director"
+                        fill
+                        className="object-cover"
+                        sizes="40px"
+                      />
+                    </div>
+                    <p className="text-sm font-medium text-neutral-900">
+                      Anil Aggarwal (Garg), <span className="font-normal text-neutral-600">Director</span>
+                    </p>
+                  </div>
+                  <a
+                    href="https://aggarwalpublicity.com"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-5 inline-flex items-center justify-center gap-2 rounded-full bg-primary px-6 py-2.5 text-sm font-semibold text-white shadow-sm transition-all hover:bg-primary-dark hover:scale-[1.02] active:scale-[0.98]"
+                  >
+                    Visit website
+                    <ArrowRight size={16} aria-hidden="true" />
+                  </a>
+                </div>
+              </div>
+            </AnimatedSection>
           </div>
         </section>
 
