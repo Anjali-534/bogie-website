@@ -5,6 +5,7 @@ import { Zap, ShieldCheck, HeartHandshake, ArrowRight, MapPin, Globe, Building2 
 import AnimatedSection from "../components/AnimatedSection";
 import Footer from "../components/Footer";
 import Services from "../components/Services";
+import TechPlatform from "../components/TechPlatform";
 
 export const metadata: Metadata = {
   title: "About Bogie | Meet Anjali Aggarwal & the Team",
@@ -142,6 +143,8 @@ export default function AboutPage() {
             </AnimatedSection>
           </div>
         </section>
+
+        <TechPlatform eyebrow="What we build" showBottomLine={false} className="bg-white" />
 
         <section className="py-16">
           <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">

@@ -4,6 +4,7 @@ import About from "./components/About";
 import Stats from "./components/Stats";
 import Reviews from "./components/Reviews";
 import Services from "./components/Services";
+import TechPlatform from "./components/TechPlatform";
 import HowItWorks from "./components/HowItWorks";
 import DriverCta from "./components/DriverCta";
 import TrackerCta from "./components/TrackerCta";
@@ -32,6 +33,7 @@ export default function Home() {
       <main className="flex-1">
         <Hero />
         <Services />
+        <TechPlatform />
         <DriverCta />
         <TrackerCta />
         <About />
