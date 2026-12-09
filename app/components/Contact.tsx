@@ -35,6 +35,8 @@ export default function Contact({
     const name = String(data.get("name") ?? "").trim();
     const email = String(data.get("email") ?? "").trim();
     const message = String(data.get("message") ?? "").trim();
+    // Honeypot: hidden from people, so only bots fill it in.
+    const website = String(data.get("website") ?? "");
 
     if (!name || !email || !message) {
       setError("Please fill in all fields.");
@@ -55,7 +57,7 @@ export default function Contact({
       const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name, email, message, recipient }),
+        body: JSON.stringify({ name, email, message, recipient, website }),
       });
 
       const result = await res.json();
@@ -104,6 +106,16 @@ export default function Contact({
                 </div>
               ) : (
                 <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+                  {/* Honeypot for spam bots: off-screen, skipped by keyboard and screen readers. */}
+                  <div
+                    aria-hidden="true"
+                    className="absolute -left-[10000px] top-auto h-px w-px overflow-hidden"
+                  >
+                    <label>
+                      Website
+                      <input name="website" type="text" tabIndex={-1} autoComplete="off" />
+                    </label>
+                  </div>
                   <div className="flex flex-col gap-1.5">
                     <label className="text-sm font-medium text-neutral-700">
                       Name
