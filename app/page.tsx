@@ -1,4 +1,6 @@
+import type { Metadata } from "next";
 import { SITE_URL } from "./lib/serviceAreas";
+import { ALL_KEYWORDS } from "./lib/seoKeywords";
 import Hero from "./components/Hero";
 import About from "./components/About";
 import Stats from "./components/Stats";
@@ -11,6 +13,13 @@ import TrackerCta from "./components/TrackerCta";
 import Contact from "./components/Contact";
 import Footer from "./components/Footer";
 
+export const metadata: Metadata = {
+  title: "Bogie — Cab, Truck, Parcel & Ambulance Platform | Delhi NCR",
+  description:
+    "Bogie AI Technologies builds mobility & logistics software: cab, truck, parcel & ambulance booking, plus Bogie Tracker, a shipment tracking SaaS for businesses.",
+  keywords: ALL_KEYWORDS,
+};
+
 const orgJsonLd = {
   "@context": "https://schema.org",
   "@type": "Organization",
@@ -21,6 +30,13 @@ const orgJsonLd = {
   description:
     "Ride hailing and logistics app for Delhi NCR — cab booking, truck logistics, and zero-commission ambulance booking in one app.",
   areaServed: "Delhi NCR",
+  knowsAbout: [
+    "Logistics software",
+    "Shipment tracking",
+    "Fleet and dispatch management",
+    "Mobility platforms",
+    "Software as a Service",
+  ],
 };
 
 export default function Home() {
