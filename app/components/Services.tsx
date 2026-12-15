@@ -2,6 +2,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { ArrowRight, BadgeCheck, Clock } from "lucide-react";
 import AnimatedSection from "./AnimatedSection";
+import { TrackedLink } from "./TrackedLink";
 import { CAB_COMING_SOON } from "../lib/featureFlags";
 
 const services = [
@@ -147,13 +148,15 @@ export default function Services() {
                           <ArrowRight size={15} />
                         </span>
                       ) : (
-                        <Link
+                        <TrackedLink
                           href={service.bookHref}
+                          event="book_now_click"
+                          params={{ service: service.name.toLowerCase() }}
                           className="inline-flex items-center gap-1.5 rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition-all hover:bg-primary-dark hover:shadow-md"
                         >
                           Book Now
                           <ArrowRight size={15} />
-                        </Link>
+                        </TrackedLink>
                       )}
                       {service.comingSoon ? (
                         <span className="text-sm font-medium text-neutral-400">

@@ -16,6 +16,7 @@ import {
   MessageCircle,
 } from "lucide-react";
 import { useAuth } from "../../../lib/AuthContext";
+import { track } from "../../../lib/analytics";
 import { getBooking, type BookingDetails } from "../../../lib/api";
 import { olaDirections, decodePolyline } from "../../../lib/olaMaps";
 import RideChat from "./RideChat";
@@ -333,6 +334,7 @@ export default function TrackingView({ bookingId }: { bookingId: string }) {
             {booking.driver.phone && !isTerminal && (
               <a
                 href={`tel:${booking.driver.phone}`}
+                onClick={() => track("phone_click", { location: "ride_tracking_driver" })}
                 className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-emerald-500 text-white"
                 aria-label="Call driver"
               >
@@ -409,7 +411,7 @@ export default function TrackingView({ bookingId }: { bookingId: string }) {
             {booking.purpose_type === "emergency" && !isTerminal && (
               <p className="mt-3 rounded-xl bg-red-50 p-3 text-xs font-medium text-red-600">
                 For life-threatening emergencies, also call{" "}
-                <a href="tel:108" className="font-bold underline">
+                <a href="tel:108" onClick={() => track("phone_click", { location: "ride_tracking_emergency" })} className="font-bold underline">
                   108
                 </a>{" "}
                 (National Ambulance Service).

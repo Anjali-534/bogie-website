@@ -3,6 +3,7 @@
 import { useState, type FormEvent } from "react";
 import { Send, Loader2 } from "lucide-react";
 import AnimatedSection from "./AnimatedSection";
+import { track } from "../lib/analytics";
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -68,6 +69,7 @@ export default function Contact({
 
       setStatus("success");
       form.reset();
+      track("generate_lead", { form: "contact" });
     } catch (err) {
       setError(
         err instanceof Error ? err.message : "Something went wrong. Please try again."

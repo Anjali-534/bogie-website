@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import Image from "next/image";
 import {
   PackagePlus,
@@ -14,6 +13,7 @@ import {
   Package,
 } from "lucide-react";
 import AnimatedSection from "../components/AnimatedSection";
+import { TrackedLink } from "../components/TrackedLink";
 import TruckSpecCard from "../components/TruckSpecCard";
 import Footer from "../components/Footer";
 import { getServices } from "../lib/api";
@@ -121,20 +121,24 @@ export default async function TruckPage() {
                 </p>
 
                 <div className="mt-8 flex flex-wrap items-center gap-4">
-                  <Link
+                  <TrackedLink
                     href="/book/truck"
+                    event="book_now_click"
+                    params={{ service: "truck" }}
                     className="inline-flex items-center gap-2 rounded-full bg-primary px-7 py-3 text-sm font-semibold text-white shadow-sm transition-all hover:bg-primary-dark hover:scale-[1.02] active:scale-[0.98]"
                   >
                     Book Now
                     <ArrowRight size={16} />
-                  </Link>
-                  <Link
+                  </TrackedLink>
+                  <TrackedLink
                     href="/bogie-tracker"
+                    event="tracker_click"
+                    params={{ location: "truck_page" }}
                     className="inline-flex items-center gap-2 rounded-full border border-primary px-7 py-3 text-sm font-semibold text-primary transition-colors hover:bg-primary-light"
                   >
                     Track Your Shipment
                     <ArrowUpRight size={16} />
-                  </Link>
+                  </TrackedLink>
                 </div>
 
                 <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-3">
@@ -270,13 +274,15 @@ export default async function TruckPage() {
                 Book right here in your browser — set your route, add receiver
                 details, and track the delivery live.
               </p>
-              <Link
+              <TrackedLink
                 href="/book/truck"
+                event="book_now_click"
+                params={{ service: "truck" }}
                 className="mt-6 inline-flex items-center justify-center gap-2 rounded-full bg-primary px-7 py-3 text-sm font-semibold text-white shadow-sm transition-all hover:bg-primary-dark hover:scale-[1.02] active:scale-[0.98]"
               >
                 Book a truck
                 <ArrowRight size={16} />
-              </Link>
+              </TrackedLink>
             </AnimatedSection>
           </div>
         </section>

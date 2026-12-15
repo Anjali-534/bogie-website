@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import Image from "next/image";
 import {
   Package,
@@ -10,6 +9,7 @@ import {
   ArrowRight,
 } from "lucide-react";
 import AnimatedSection from "../components/AnimatedSection";
+import { TrackedLink } from "../components/TrackedLink";
 import Footer from "../components/Footer";
 import { SITE_URL } from "../lib/serviceAreas";
 
@@ -108,13 +108,15 @@ export default function ParcelPage() {
               </p>
 
               <div className="mt-8 flex flex-wrap items-center gap-4">
-                <Link
+                <TrackedLink
                   href="/book/truck"
+                  event="book_now_click"
+                  params={{ service: "parcel" }}
                   className="inline-flex items-center gap-2 rounded-full bg-primary px-7 py-3 text-sm font-semibold text-white shadow-sm transition-all hover:bg-primary-dark hover:scale-[1.02] active:scale-[0.98]"
                 >
                   Book Now
                   <ArrowRight size={16} />
-                </Link>
+                </TrackedLink>
               </div>
 
               <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-3">
@@ -162,13 +164,15 @@ export default function ParcelPage() {
                 Book right here in your browser — upfront fares, live
                 tracking, done in under a minute.
               </p>
-              <Link
+              <TrackedLink
                 href="/book/truck"
+                event="book_now_click"
+                params={{ service: "parcel" }}
                 className="mt-6 inline-flex items-center justify-center gap-2 rounded-full bg-primary px-7 py-3 text-sm font-semibold text-white shadow-sm transition-all hover:bg-primary-dark hover:scale-[1.02] active:scale-[0.98]"
               >
                 Send a parcel
                 <ArrowRight size={16} />
-              </Link>
+              </TrackedLink>
             </AnimatedSection>
           </div>
         </section>

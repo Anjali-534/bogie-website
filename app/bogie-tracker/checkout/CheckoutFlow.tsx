@@ -1,10 +1,11 @@
 "use client";
 
-import { useEffect, useMemo, useState, type FormEvent, type ReactNode } from "react";
+import { useEffect, useMemo, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { ArrowRight, CheckCircle2, Loader2 } from "lucide-react";
 import { useTrackerAuth } from "../../lib/TrackerAuthContext";
 import { createTrackerPlanOrder } from "../../lib/api";
+import { track } from "../../lib/analytics";
 import { getPriceBreakdown, formatINR } from "../../lib/trackerPlans";
 import GSTInput, { isValidGSTIN } from "../GSTInput";
 
@@ -53,6 +54,15 @@ export default function CheckoutFlow() {
   useEffect(() => {
     if (company?.name) setBillingName(company.name);
   }, [company]);
+
+  // Checkout starts once a logged-in company sees the billing form for a valid
+  // plan. The ref keeps it to one event per visit.
+  const checkoutTracked = useRef(false);
+  useEffect(() => {
+    if (checkoutTracked.current || isLoading || !company || !token || !breakdown) return;
+    checkoutTracked.current = true;
+    track("begin_checkout", { currency: "INR", value: breakdown.baseAmount });
+  }, [isLoading, company, token, breakdown]);
 
   if (isLoading || !company || !token) {
     return (
@@ -139,6 +149,13 @@ export default function CheckoutFlow() {
       });
       setOrderId(order.id);
       setStatus("confirmed");
+      // Amounts come from the created order; GA4 wants value without tax.
+      track("purchase", {
+        transaction_id: order.id,
+        currency: "INR",
+        value: order.base_amount,
+        tax: order.gst_amount,
+      });
     } catch (err) {
       setError(err instanceof Error ? err.message : "Couldn't submit your order.");
       setStatus("error");

@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import Image from "next/image";
 import { motion, AnimatePresence } from "motion/react";
 import { LAUNCHED } from "../lib/launch";
+import { track } from "../lib/analytics";
 
 const DRIVER_APP_URL = "https://gogobackend-production.up.railway.app/driver-app";
 
@@ -143,6 +144,7 @@ export default function Hero() {
             {LAUNCHED ? (
               <a
                 href={DRIVER_APP_URL}
+                onClick={() => track("play_store_click", { location: "hero" })}
                 aria-label="Get it on Google Play"
                 className="inline-flex items-center transition-opacity hover:opacity-80"
               >

@@ -1,5 +1,7 @@
 import Image from "next/image";
 import AnimatedSection from "./AnimatedSection";
+import { TrackedAnchor } from "./TrackedLink";
+import { LAUNCHED } from "../lib/launch";
 
 const DRIVER_APP_URL = "https://gogobackend-production.up.railway.app/driver-app";
 const DRIVER_PARTNER_PAGE = "/driver-partner";
@@ -24,8 +26,10 @@ export default function DriverCta() {
             <span className="text-base font-semibold text-neutral-900">
               Download the App
             </span>
-            <a
+            <TrackedAnchor
               href={DRIVER_APP_URL}
+              event={LAUNCHED ? "play_store_click" : undefined}
+              params={{ location: "driver_cta" }}
               aria-label="Get it on Google Play"
               className="inline-flex items-center transition-opacity hover:opacity-80"
             >
@@ -36,7 +40,7 @@ export default function DriverCta() {
                 height={250}
                 className="h-16 w-auto sm:h-20"
               />
-            </a>
+            </TrackedAnchor>
             <a
               href={DRIVER_PARTNER_PAGE}
               className="inline-flex items-center rounded-lg border border-neutral-300 px-6 py-2.5 text-sm font-semibold text-neutral-800 transition-colors hover:border-primary hover:text-primary sm:py-3 sm:text-base"

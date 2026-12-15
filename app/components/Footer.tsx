@@ -6,6 +6,8 @@ import { ChevronDown, Globe, Mail, MapPin, X } from "lucide-react";
 import { serviceAreas } from "../lib/serviceAreas";
 import { PRIVACY_POLICY_URL, TERMS_URL } from "../lib/policies";
 import { WHATSAPP_URL } from "../lib/whatsapp";
+import { track } from "../lib/analytics";
+import { LAUNCHED } from "../lib/launch";
 import CookieSettingsLink from "./CookieSettingsLink";
 
 const DRIVER_APP_URL =
@@ -235,6 +237,7 @@ export default function Footer() {
               </a>
               <a
                 href={WHATSAPP_URL}
+                onClick={() => track("whatsapp_click", { location: "footer" })}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="mt-1 inline-flex w-fit items-center gap-2 rounded-full bg-[#25D366] px-4 py-2 text-sm font-semibold text-white shadow-sm transition-all hover:scale-[1.03] hover:brightness-95 active:scale-[0.98]"
@@ -328,6 +331,9 @@ export default function Footer() {
                 </p>
                 <a
                   href={DRIVER_APP_URL}
+                  onClick={() => {
+                    if (LAUNCHED) track("play_store_click", { location: "footer" });
+                  }}
                   aria-label="Get it on Google Play"
                   className="mt-4 -ml-[11.5px] inline-flex items-center transition-opacity hover:opacity-80"
                 >

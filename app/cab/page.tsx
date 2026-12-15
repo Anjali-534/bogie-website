@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import Image from "next/image";
 import {
   MapPin,
@@ -11,6 +10,7 @@ import {
   ReceiptIndianRupee,
 } from "lucide-react";
 import AnimatedSection from "../components/AnimatedSection";
+import { TrackedLink } from "../components/TrackedLink";
 import CabSpecCard from "../components/CabSpecCard";
 import Footer from "../components/Footer";
 import { getServices } from "../lib/api";
@@ -129,13 +129,15 @@ export default async function CabPage() {
                     <ArrowRight size={16} />
                   </span>
                 ) : (
-                  <Link
+                  <TrackedLink
                     href="/book/cab"
+                    event="book_now_click"
+                    params={{ service: "cab" }}
                     className="inline-flex items-center gap-2 rounded-full bg-primary px-7 py-3 text-sm font-semibold text-white shadow-sm transition-all hover:bg-primary-dark hover:scale-[1.02] active:scale-[0.98]"
                   >
                     Book Now
                     <ArrowRight size={16} />
-                  </Link>
+                  </TrackedLink>
                 )}
               </div>
 
@@ -218,13 +220,15 @@ export default async function CabPage() {
                   <ArrowRight size={16} />
                 </span>
               ) : (
-                <Link
+                <TrackedLink
                   href="/book/cab"
+                  event="book_now_click"
+                  params={{ service: "cab" }}
                   className="mt-6 inline-flex items-center justify-center gap-2 rounded-full bg-primary px-7 py-3 text-sm font-semibold text-white shadow-sm transition-all hover:bg-primary-dark hover:scale-[1.02] active:scale-[0.98]"
                 >
                   Book a cab
                   <ArrowRight size={16} />
-                </Link>
+                </TrackedLink>
               )}
             </AnimatedSection>
           </div>

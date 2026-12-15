@@ -26,6 +26,7 @@ import LocationAutocomplete, {
   type SelectedLocation,
 } from "../../components/LocationAutocomplete";
 import { useAuth } from "../../lib/AuthContext";
+import { track } from "../../lib/analytics";
 import {
   apiRiderProfile,
   getRoute,
@@ -556,7 +557,7 @@ export default function AmbulanceBookingFlow({
               charged the standard fare unless our team confirms NGO/
               government coverage and waives it — we&apos;ll call you to
               confirm. For life-threatening emergencies, always call{" "}
-              <a href="tel:108" className="font-bold underline">
+              <a href="tel:108" onClick={() => track("phone_click", { location: "ambulance_booking" })} className="font-bold underline">
                 108
               </a>{" "}
               first.
@@ -637,7 +638,7 @@ export default function AmbulanceBookingFlow({
                 </p>
                 <p className="mt-1 text-xs text-red-600/80">
                   For life-threatening emergencies, also call{" "}
-                  <a href="tel:108" className="font-bold underline">
+                  <a href="tel:108" onClick={() => track("phone_click", { location: "ambulance_booking" })} className="font-bold underline">
                     108
                   </a>{" "}
                   (National Ambulance Service).
@@ -951,7 +952,7 @@ export default function AmbulanceBookingFlow({
               This is an emergency booking. We will dispatch the nearest
               available ambulance immediately. For life-threatening emergencies,
               also call{" "}
-              <a href="tel:108" className="font-bold underline">
+              <a href="tel:108" onClick={() => track("phone_click", { location: "ambulance_booking" })} className="font-bold underline">
                 108
               </a>
               .

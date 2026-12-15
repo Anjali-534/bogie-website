@@ -1,6 +1,6 @@
-import Link from "next/link";
 import { MapPin, ArrowRight, UserPlus, BellRing, Share2, Gift } from "lucide-react";
 import AnimatedSection from "./AnimatedSection";
+import { TrackedLink } from "./TrackedLink";
 
 const TRACKER_URL = "/bogie-tracker";
 
@@ -62,13 +62,15 @@ export default function TrackerCta() {
               
               </div>
 
-              <Link
+              <TrackedLink
                 href="/bogie-tracker"
+                event="tracker_click"
+                params={{ location: "tracker_cta" }}
                 className="inline-flex flex-shrink-0 items-center gap-2 rounded-full bg-primary px-7 py-3.5 text-base font-semibold text-white shadow-lg shadow-primary/30 transition-all hover:bg-primary-dark hover:scale-[1.03] active:scale-[0.98]"
               >
                 Know More
                 <ArrowRight size={18} />
-              </Link>
+              </TrackedLink>
             </div>
           </div>
 
@@ -93,8 +95,10 @@ export default function TrackerCta() {
               );
             })}
 
-            <Link
+            <TrackedLink
               href={TRACKER_URL}
+              event="tracker_click"
+              params={{ location: "tracker_cta" }}
               className="group rounded-2xl border border-primary bg-primary-light px-5 py-6 text-left transition-all hover:bg-primary hover:shadow-md"
             >
               <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-primary text-white group-hover:bg-white group-hover:text-primary">
@@ -107,7 +111,7 @@ export default function TrackerCta() {
                 Try it free
                 <ArrowRight size={14} />
               </p>
-            </Link>
+            </TrackedLink>
           </div>
         </AnimatedSection>
       </div>

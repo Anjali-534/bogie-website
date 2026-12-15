@@ -20,6 +20,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { useAuth } from "../lib/AuthContext";
+import { track } from "../lib/analytics";
 
 const DRIVER_APP_URL = "https://gogobackend-production.up.railway.app/driver-app";
 const DRIVER_PARTNER_PAGE = "/driver-partner";
@@ -217,6 +218,7 @@ export default function Navbar() {
         <div className="flex items-center gap-3">
           <Link
             href="/bogie-tracker"
+            onClick={() => track("tracker_click", { location: "navbar" })}
             className="hidden lg:inline-flex items-center rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition-all hover:bg-primary-dark hover:scale-[1.03] active:scale-[0.98]"
           >
             Bogie Tracker
@@ -231,6 +233,7 @@ export default function Navbar() {
 
           <Link
             href="/book"
+            onClick={() => track("book_now_click", { service: "general" })}
             className="hidden sm:inline-flex items-center rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition-all hover:bg-primary-dark hover:scale-[1.03] active:scale-[0.98]"
           >
             Book Now
@@ -327,7 +330,10 @@ export default function Navbar() {
 
                 <Link
                   href="/bogie-tracker"
-                  onClick={() => setOpen(false)}
+                  onClick={() => {
+                    track("tracker_click", { location: "navbar" });
+                    setOpen(false);
+                  }}
                   className="flex min-h-11 items-center rounded-lg px-3 py-3 text-sm font-medium text-neutral-700 hover:bg-primary-light hover:text-primary transition-colors"
                 >
                   Bogie Tracker
@@ -345,7 +351,10 @@ export default function Navbar() {
               <div className="mt-3 flex flex-col gap-2 border-t border-neutral-100 pt-3 pb-3">
                 <Link
                   href="/book"
-                  onClick={() => setOpen(false)}
+                  onClick={() => {
+                    track("book_now_click", { service: "general" });
+                    setOpen(false);
+                  }}
                   className="inline-flex min-h-11 items-center justify-center rounded-full bg-primary px-5 py-3 text-sm font-semibold text-white"
                 >
                   Book Now

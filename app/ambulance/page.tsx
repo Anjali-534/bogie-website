@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import Image from "next/image";
 import {
   HeartPulse,
@@ -11,6 +10,7 @@ import {
   ShieldCheck,
 } from "lucide-react";
 import AnimatedSection from "../components/AnimatedSection";
+import { TrackedAnchor, TrackedLink } from "../components/TrackedLink";
 import AmbulanceSpecCard from "../components/AmbulanceSpecCard";
 import Footer from "../components/Footer";
 import NearbyHospitals from "./NearbyHospitals";
@@ -107,20 +107,22 @@ export default async function AmbulancePage() {
               <div className="mt-6 inline-flex items-center gap-2 rounded-2xl bg-primary-light px-5 py-3 text-sm font-semibold text-neutral-900 ring-1 ring-primary/20">
                 <PhoneCall size={16} className="text-primary" />
                 Life-threatening emergency? Call{" "}
-                <a href="tel:108" className="text-primary underline">
+                <TrackedAnchor href="tel:108" event="phone_click" params={{ location: "ambulance_page" }} className="text-primary underline">
                   108
-                </a>{" "}
+                </TrackedAnchor>{" "}
                 first.
               </div>
 
               <div className="mt-8 flex flex-wrap items-center gap-4">
-                <Link
+                <TrackedLink
                   href="/book/ambulance"
+                  event="book_now_click"
+                  params={{ service: "ambulance" }}
                   className="inline-flex items-center gap-2 rounded-full bg-primary px-7 py-3 text-sm font-semibold text-white shadow-sm transition-all hover:bg-primary-dark hover:scale-[1.02] active:scale-[0.98]"
                 >
                   Book Ambulance
                   <ArrowRight size={16} />
-                </Link>
+                </TrackedLink>
               </div>
 
               <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-3">
@@ -240,13 +242,15 @@ export default async function AmbulancePage() {
                 right here in your browser. For life-threatening emergencies,
                 always call 108 first.
               </p>
-              <Link
+              <TrackedLink
                 href="/book/ambulance"
+                event="book_now_click"
+                params={{ service: "ambulance" }}
                 className="mt-6 inline-flex items-center justify-center gap-2 rounded-full bg-primary px-7 py-3 text-sm font-semibold text-white shadow-sm transition-all hover:bg-primary-dark hover:scale-[1.02] active:scale-[0.98]"
               >
                 Request an ambulance
                 <ArrowRight size={16} />
-              </Link>
+              </TrackedLink>
             </AnimatedSection>
           </div>
         </section>

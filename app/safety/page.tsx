@@ -10,6 +10,7 @@ import {
   ArrowRight,
 } from "lucide-react";
 import AnimatedSection from "../components/AnimatedSection";
+import { TrackedAnchor } from "../components/TrackedLink";
 import Footer from "../components/Footer";
 
 export const metadata: Metadata = {
@@ -177,9 +178,11 @@ export default function SafetyPage() {
               </h2>
               <div className="mt-8 divide-y divide-neutral-100 overflow-hidden rounded-2xl bg-white ring-1 ring-neutral-100">
                 {emergencyNumbers.map((e) => (
-                  <a
+                  <TrackedAnchor
                     key={e.label}
                     href={`tel:${e.number}`}
+                    event="phone_click"
+                    params={{ location: "safety_page" }}
                     className="flex items-center justify-between px-5 py-4 transition-colors hover:bg-primary-light"
                   >
                     <span className="flex items-center gap-3 text-sm font-semibold text-neutral-900">
@@ -189,7 +192,7 @@ export default function SafetyPage() {
                     <span className="text-sm font-bold text-neutral-700">
                       {e.number}
                     </span>
-                  </a>
+                  </TrackedAnchor>
                 ))}
                 <a
                   href="mailto:support@bogie.in"

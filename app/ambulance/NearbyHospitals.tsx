@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { MapPin, Phone, Loader2, LocateFixed } from "lucide-react";
 import { getNearbyHospitals, type NearbyHospital } from "../lib/api";
+import { track } from "../lib/analytics";
 
 type Status = "idle" | "loading" | "success" | "error" | "denied";
 
@@ -106,6 +107,7 @@ export default function NearbyHospitals() {
                 </div>
                 <a
                   href={`tel:${h.phone}`}
+                  onClick={() => track("phone_click", { location: "nearby_hospitals" })}
                   className="inline-flex items-center justify-center gap-1.5 rounded-full border border-neutral-200 px-4 py-2 text-xs font-semibold text-neutral-700 transition-colors hover:border-primary hover:text-primary"
                 >
                   <Phone size={14} />
