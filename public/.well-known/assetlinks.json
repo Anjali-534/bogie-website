@@ -1,0 +1,24 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.gogoo.driver",
+      "sha256_cert_fingerprints": [
+        "B9:7A:0F:2B:58:2D:4A:B7:2F:54:82:86:74:07:55:F1:E0:B4:B9:65:BF:3A:E2:64:4E:02:56:E7:E4:52:36:15",
+        "EF:F4:0F:AD:42:6B:AD:D2:80:C2:C8:EF:94:81:51:89:B2:A0:12:D2:02:D4:39:21:24:BA:4A:DF:D7:9F:3E:E3"
+      ]
+    }
+  },
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.gogoo.user",
+      "sha256_cert_fingerprints": [
+        "D1:12:83:14:3C:A8:A8:52:4E:2D:96:C8:75:14:2F:16:26:17:F8:DA:17:E7:4E:77:80:D5:22:4C:C5:55:0B:CC",
+        "3B:0A:9B:15:0A:B0:53:B7:54:A2:61:57:5E:2B:84:62:BE:90:D2:12:3A:0B:6C:77:2C:84:8E:83:E3:C0:D0:49"
+      ]
+    }
+  }
+]
