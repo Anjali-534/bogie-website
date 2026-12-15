@@ -38,7 +38,7 @@ const CATEGORIES: Category[] = [
     definition:
       "Cookies or similar storage set directly by the website you're visiting — in this case, bogie.in itself.",
     disclosure: [
-      "We don't set any first-party cookies. Instead, we use your browser's localStorage to keep you signed in — it holds your login token and basic profile info, and never leaves your device except when sent to our own API over HTTPS.",
+      "If you choose “Accept All” in our cookie notice, Google Analytics sets the cookies _ga and _ga_KP6CDDGTDH to measure site usage. No analytics cookies are set otherwise. To keep you signed in, we use your browser's localStorage instead of a cookie — it holds your login token and basic profile info, and never leaves your device except when sent to our own API over HTTPS.",
       "localStorage isn't technically a cookie, but it does the same job here, so we're disclosing it as one for full transparency.",
     ],
     used: "partial",

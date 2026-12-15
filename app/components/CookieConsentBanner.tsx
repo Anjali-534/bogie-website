@@ -19,7 +19,8 @@ export default function CookieConsentBanner() {
       <div className="mx-auto flex max-w-5xl flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
         <div className="flex-1">
           <p className="text-sm text-neutral-700">
-            We don&apos;t use analytics or advertising cookies. We use{" "}
+            We use Google Analytics only if you accept. We don&apos;t use
+            advertising cookies. We use{" "}
             <strong className="font-semibold text-neutral-900">localStorage</strong>{" "}
             to keep you signed in, and third-party maps (Ola Maps) to power
             location search and live tracking — required for booking and not
