@@ -363,8 +363,8 @@ export default function Footer() {
                 key={name}
                 href={href}
                 target={href.startsWith("http") ? "_blank" : undefined}
-                rel={href.startsWith("http") ? "noopener noreferrer" : undefined}
-                aria-label={`Follow Bogie on ${name}`}
+                rel="noopener noreferrer me"
+                aria-label={`Bogie AI Technologies on ${name}`}
                 className="flex h-7 w-7 items-center justify-center rounded-full bg-white text-neutral-600 ring-1 ring-cream-line transition-colors hover:bg-primary hover:text-white hover:ring-primary"
               >
                 <Icon className="h-3.5 w-3.5" />

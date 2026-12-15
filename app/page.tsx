@@ -25,10 +25,11 @@ const orgJsonLd = {
   "@type": "Organization",
   "@id": "https://bogie.in/#organization",
   name: "Bogie",
-  legalName: "Bogie AI Technologies Pvt Ltd",
+  alternateName: "Bogie AI Technologies",
+  legalName: "Bogie AI Technologies Pvt. Ltd.",
   url: SITE_URL,
   description:
-    "Ride hailing and logistics app for Delhi NCR — cab booking, truck logistics, and zero-commission ambulance booking in one app.",
+    "Bogie AI Technologies Pvt. Ltd. is a Delhi NCR technology company building SaaS and platform products for mobility and logistics: cab, truck, parcel and ambulance services, and Bogie Tracker.",
   areaServed: "Delhi NCR",
   knowsAbout: [
     "Logistics software",
@@ -36,6 +37,10 @@ const orgJsonLd = {
     "Fleet and dispatch management",
     "Mobility platforms",
     "Software as a Service",
+  ],
+  sameAs: [
+    "https://www.facebook.com/profile.php?id=61593835924412",
+    "https://www.youtube.com/@bogieIndia",
   ],
 };
 
