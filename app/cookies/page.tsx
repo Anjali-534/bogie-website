@@ -28,7 +28,7 @@ type Category = {
   title: string;
   definition: string;
   disclosure: string[];
-  used: "not-used" | "partial" | "used";
+  used: "not-used" | "partial" | "consent" | "used";
 };
 
 const CATEGORIES: Category[] = [
@@ -41,7 +41,7 @@ const CATEGORIES: Category[] = [
       "If you choose “Accept All” in our cookie notice, Google Analytics sets the cookies _ga and _ga_KP6CDDGTDH to measure site usage. No analytics cookies are set otherwise. To keep you signed in, we use your browser's localStorage instead of a cookie — it holds your login token and basic profile info, and never leaves your device except when sent to our own API over HTTPS.",
       "localStorage isn't technically a cookie, but it does the same job here, so we're disclosing it as one for full transparency.",
     ],
-    used: "partial",
+    used: "consent",
   },
   {
     icon: Globe2,
@@ -71,9 +71,10 @@ const CATEGORIES: Category[] = [
     definition:
       "Cookies that remain on your device after you close your browser, until they expire or you delete them.",
     disclosure: [
-      "We don't use persistent cookies, but our localStorage-based sign-in behaves the same way in practice: it stays on your device across visits so you don't have to log in every time, until you log out or clear your browser's site data.",
+      "We keep a few essential items in your browser's localStorage, which behaves like a persistent cookie in practice. Your login session stays on your device so you don't have to log in every time, until you log out or clear your browser's site data. Your cookie choice stays until you change it or clear that data.",
+      "Only if you choose “Accept All”, Google Analytics also sets the persistent cookies _ga and _ga_KP6CDDGTDH, valid for up to 2 years, to measure site usage.",
     ],
-    used: "partial",
+    used: "consent",
   },
   {
     icon: Lock,
@@ -81,7 +82,7 @@ const CATEGORIES: Category[] = [
     definition:
       "Cookies marked to be sent only over an encrypted HTTPS connection, never over plain HTTP.",
     disclosure: [
-      "bogie.in and our backend API are served exclusively over HTTPS. We don't have any cookies in use, secure or otherwise — but everything we do store or transmit (your login token included) only ever travels over an encrypted connection.",
+      "bogie.in and our backend API are served exclusively over HTTPS. No analytics cookies are set unless you accept them, and we don't use any cookies for advertising. Everything we store or transmit (your login token included) only ever travels over an encrypted connection.",
     ],
     used: "not-used",
   },
@@ -92,7 +93,7 @@ const CATEGORIES: Category[] = [
       "Cookies flagged so they're inaccessible to JavaScript on the page — a security measure that limits what a malicious script could steal.",
     disclosure: [
       "We don't use HTTP-only cookies for sign-in. We use localStorage instead, which is deliberately different: our web and mobile apps call our backend API cross-origin, and that API authenticates with a bearer token rather than a browser-managed session cookie — so there's no cookie for an HTTP-only flag to protect in the first place.",
-      "The honest tradeoff: this means your login token is technically readable by any JavaScript that runs on this page. We limit that risk by keeping our third-party script surface deliberately small — Ola Maps is the only third-party script we load by default, and we only load Google Analytics if you accept all cookies. We don't currently have a formal Content-Security-Policy configured; that's a hardening step we're aware of and evaluating for later, not something we want to imply we already have.",
+      "The honest tradeoff: this means your login token is technically readable by any JavaScript that runs on this page. We limit that risk by keeping our third-party script surface deliberately small — Ola Maps is the only third-party script we load by default, and we only load Google Analytics if you accept all cookies. Security headers are configured on the site as well.",
     ],
     used: "used",
   },
@@ -111,12 +112,14 @@ const CATEGORIES: Category[] = [
 const badgeStyles: Record<Category["used"], string> = {
   "not-used": "bg-emerald-100 text-emerald-700",
   partial: "bg-amber-100 text-amber-700",
+  consent: "bg-amber-100 text-amber-700",
   used: "bg-neutral-200 text-neutral-700",
 };
 
 const badgeLabels: Record<Category["used"], string> = {
   "not-used": "Not used",
   partial: "Used, but not as a cookie",
+  consent: "Cookies only if you accept",
   used: "Used (see tradeoff)",
 };
 
