@@ -1,14 +1,22 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import Script from "next/script";
 import { useCookieConsent } from "../lib/CookieConsentContext";
 
 const GA_ID = "G-KP6CDDGTDH";
+const PRODUCTION_HOSTS = ["bogie.in", "www.bogie.in"];
 
 export default function GoogleAnalytics() {
   const { consent } = useCookieConsent();
+  const [isProduction, setIsProduction] = useState(false);
 
-  if (consent?.choice !== "accepted_all") {
+  // Checked after mount so the first client render matches the server's.
+  useEffect(() => {
+    setIsProduction(PRODUCTION_HOSTS.includes(window.location.hostname));
+  }, []);
+
+  if (!isProduction || consent?.choice !== "accepted_all") {
     return null;
   }
 
