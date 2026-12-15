@@ -1,5 +1,7 @@
 import { NextResponse } from "next/server";
+import tls from "node:tls";
 import nodemailer from "nodemailer";
+import type SMTPTransport from "nodemailer/lib/smtp-transport";
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 // Digits, "+", spaces and dashes only.
@@ -51,6 +53,21 @@ function str(value: unknown): string {
 function oneLine(value: string): string {
   return value.replace(/[\r\n\u0085\u2028\u2029]+/g, " ").trim();
 }
+
+/**
+ * Connects to Gmail by hostname. Left to itself, nodemailer 10 resolves the
+ * host and connects to the IP address, which fails in the Cloudflare Workers
+ * runtime ("cannot connect to the specified address").
+ */
+const gmailSocket: SMTPTransport.Options["getSocket"] = (_options, callback) => {
+  const host = "smtp.gmail.com";
+  const socket = tls.connect({ host, port: 465, servername: host }, () => {
+    socket.off("error", onError);
+    callback(null, { connection: socket, secured: true });
+  });
+  const onError = (err: Error) => callback(err, false);
+  socket.once("error", onError);
+};
 
 function badRequest(error: string, status = 400) {
   return NextResponse.json({ success: false, error }, { status });
@@ -128,6 +145,7 @@ export async function POST(request: Request) {
   const transporter = nodemailer.createTransport({
     service: "gmail",
     auth: { user, pass },
+    getSocket: gmailSocket,
   });
 
   try {
