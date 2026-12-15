@@ -15,6 +15,8 @@ type ContactProps = {
   heading?: string;
   successTitle?: string;
   successMessage?: string;
+  /** Which form the GA4 generate_lead event reports. */
+  leadForm?: "contact" | "careers";
 };
 
 export default function Contact({
@@ -23,6 +25,7 @@ export default function Contact({
   heading = "Let's Get In Touch",
   successTitle = "Message sent!",
   successMessage = "We'll get back to you shortly.",
+  leadForm = "contact",
 }: ContactProps = {}) {
   const [status, setStatus] = useState<Status>("idle");
   const [error, setError] = useState("");
@@ -69,7 +72,7 @@ export default function Contact({
 
       setStatus("success");
       form.reset();
-      track("generate_lead", { form: "contact" });
+      track("generate_lead", { form: leadForm });
     } catch (err) {
       setError(
         err instanceof Error ? err.message : "Something went wrong. Please try again."

@@ -149,13 +149,9 @@ export default function CheckoutFlow() {
       });
       setOrderId(order.id);
       setStatus("confirmed");
-      // Amounts come from the created order; GA4 wants value without tax.
-      track("purchase", {
-        transaction_id: order.id,
-        currency: "INR",
-        value: order.base_amount,
-        tax: order.gst_amount,
-      });
+      // Not GA4's "purchase", and no amounts: payments are confirmed manually,
+      // so a placed order must not show up as revenue.
+      track("order_placed", { transaction_id: order.id });
     } catch (err) {
       setError(err instanceof Error ? err.message : "Couldn't submit your order.");
       setStatus("error");

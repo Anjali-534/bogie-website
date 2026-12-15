@@ -76,6 +76,7 @@ export default function CareersPage() {
           heading="Apply for the internship"
           successTitle="Application sent!"
           successMessage="We'll get back to you shortly."
+          leadForm="careers"
         />
       </main>
       <Footer />
