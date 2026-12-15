@@ -42,6 +42,8 @@ const csp = [
     "https://tile.openstreetmap.org",
     "https://*.google-analytics.com",
     "https://*.analytics.google.com",
+    "https://analytics.google.com", // the wildcard above does not match the apex host
+    "https://stats.g.doubleclick.net",
     "https://*.googletagmanager.com",
     "https://accounts.google.com/gsi/",
     "https://cloudflareinsights.com",
