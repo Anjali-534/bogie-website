@@ -32,8 +32,8 @@ export default function TrackerCta() {
           </p>
           <h2 className="mt-3 text-3xl sm:text-4xl font-extrabold tracking-tight text-neutral-900">
             <span className="text-4xl sm:text-5xl text-primary">Bogie Tracker</span>{" "}
-             -track all your shipments in one place with India's first
-            logistics tracking panel
+             -track all your shipments in one place with a dispatch
+            tracking panel built for logistics teams
           </h2>
         </AnimatedSection>
 

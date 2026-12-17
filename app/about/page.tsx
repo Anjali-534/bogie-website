@@ -195,7 +195,7 @@ export default function AboutPage() {
                   </p>
                   <p className="mt-1 text-sm text-neutral-600">
                     Headquartered in Delhi NCR, India — Bogie AI Technologies is
-                    building India&apos;s first startup to unify cab, truck, and
+                    building a startup to unify cab, truck, and
                     ambulance logistics in one app, now live across the region.
                   </p>
                 </div>
