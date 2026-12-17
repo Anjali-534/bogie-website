@@ -21,7 +21,7 @@ import { AMBULANCE_KEYWORDS } from "../lib/seoKeywords";
 export const metadata: Metadata = {
   title: "Ambulance Booking in Delhi NCR | Zero Commission, Bogie",
   description:
-    "Book an ambulance in Delhi NCR with zero commission on ambulances. In an emergency, call 108.",
+    "Book an ambulance in Delhi NCR: free rides via registered NGOs or paid BLS/ALS ambulances from partner hospitals. Zero commission. Emergency: call 108.",
   keywords: AMBULANCE_KEYWORDS,
 };
 
