@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { SITE_URL, serviceAreas } from "./lib/serviceAreas";
+import { SITE_URL } from "./lib/serviceAreas";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();
@@ -113,11 +113,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly",
       priority: 0.6,
     },
-    ...serviceAreas.map((area) => ({
-      url: `${SITE_URL}/cab?area=${area.slug}`,
-      lastModified: now,
-      changeFrequency: "monthly" as const,
-      priority: 0.6,
-    })),
   ];
 }
