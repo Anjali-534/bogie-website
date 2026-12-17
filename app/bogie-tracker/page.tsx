@@ -99,7 +99,8 @@ export default function BogieTrackerPage() {
     name: "Bogie Tracker",
     provider: {
       "@type": "Organization",
-      name: "Bogie AI Technologies Pvt Ltd",
+      "@id": `${SITE_URL}/#organization`,
+      name: "Bogie AI Technologies Pvt. Ltd.",
       url: SITE_URL,
     },
     areaServed: "India",
