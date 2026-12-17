@@ -66,7 +66,7 @@ export default function ParcelPage() {
     provider: {
       "@type": "Organization",
       "@id": `${SITE_URL}/#organization`,
-      name: "Bogie AI Technologies Pvt Ltd",
+      name: "Bogie AI Technologies Pvt. Ltd.",
       url: SITE_URL,
     },
     areaServed: "Delhi NCR",

@@ -73,19 +73,11 @@ export default async function CabPage() {
     provider: {
       "@type": "Organization",
       "@id": `${SITE_URL}/#organization`,
-      name: "Bogie AI Technologies Pvt Ltd",
+      name: "Bogie AI Technologies Pvt. Ltd.",
       url: SITE_URL,
     },
     areaServed: "Delhi NCR",
     description: metadata.description,
-    ...(cabs.length > 0 && {
-      offers: cabs.map((c) => ({
-        "@type": "Offer",
-        name: c.name,
-        priceCurrency: "INR",
-        price: c.base_fare,
-      })),
-    }),
   };
 
   return (
