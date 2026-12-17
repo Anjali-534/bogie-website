@@ -16,11 +16,13 @@ import Footer from "../components/Footer";
 import NearbyHospitals from "./NearbyHospitals";
 import { getServices } from "../lib/api";
 import { SITE_URL } from "../lib/serviceAreas";
+import { AMBULANCE_KEYWORDS } from "../lib/seoKeywords";
 
 export const metadata: Metadata = {
-  title: "Ambulance Booking in Delhi NCR — 0% Commission — Bogie",
+  title: "Ambulance Booking in Delhi NCR | Zero Commission, Bogie",
   description:
-    "Book an emergency ambulance in Delhi NCR — free ambulance rides via registered NGOs, or paid BLS/ALS ambulances from partner hospitals. Zero commission, always.",
+    "Book an ambulance in Delhi NCR with zero commission on ambulances. In an emergency, call 108.",
+  keywords: AMBULANCE_KEYWORDS,
 };
 
 const heroBullets = [
@@ -52,6 +54,7 @@ export default async function AmbulancePage() {
     name: "Bogie Ambulance",
     provider: {
       "@type": "Organization",
+      "@id": `${SITE_URL}/#organization`,
       name: "Bogie AI Technologies Pvt Ltd",
       url: SITE_URL,
     },

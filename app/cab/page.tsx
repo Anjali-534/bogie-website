@@ -16,11 +16,13 @@ import Footer from "../components/Footer";
 import { getServices } from "../lib/api";
 import { SITE_URL } from "../lib/serviceAreas";
 import { CAB_COMING_SOON } from "../lib/featureFlags";
+import { CAB_KEYWORDS } from "../lib/seoKeywords";
 
 export const metadata: Metadata = {
-  title: "Cab Booking in Delhi NCR — Bogie",
+  title: "Cab Booking in Delhi NCR | Bogie, Launching 2027",
   description:
-    "Book a cab online in Delhi NCR with Bogie — bike, auto, mini, and SUV rides plus hourly rentals, with live tracking and upfront fares.",
+    "Cab booking for Delhi, Noida, Ghaziabad and Faridabad with live ride tracking, from Bogie AI Technologies. Launching 2027.",
+  keywords: CAB_KEYWORDS,
 };
 
 const features = [
@@ -70,6 +72,7 @@ export default async function CabPage() {
     name: "Bogie Cab",
     provider: {
       "@type": "Organization",
+      "@id": `${SITE_URL}/#organization`,
       name: "Bogie AI Technologies Pvt Ltd",
       url: SITE_URL,
     },

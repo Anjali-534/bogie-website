@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { SITE_URL } from "./lib/serviceAreas";
-import { ALL_KEYWORDS } from "./lib/seoKeywords";
+import { HOME_KEYWORDS } from "./lib/seoKeywords";
 import Hero from "./components/Hero";
 import About from "./components/About";
 import Stats from "./components/Stats";
@@ -17,7 +17,7 @@ export const metadata: Metadata = {
   title: "Bogie — Cab, Truck, Parcel & Ambulance Platform | Delhi NCR",
   description:
     "Bogie AI Technologies builds mobility & logistics software: cab, truck, parcel & ambulance booking, plus Bogie Tracker, a shipment tracking SaaS for businesses.",
-  keywords: ALL_KEYWORDS,
+  keywords: HOME_KEYWORDS,
 };
 
 const orgJsonLd = {

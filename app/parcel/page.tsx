@@ -12,11 +12,13 @@ import AnimatedSection from "../components/AnimatedSection";
 import { TrackedLink } from "../components/TrackedLink";
 import Footer from "../components/Footer";
 import { SITE_URL } from "../lib/serviceAreas";
+import { PARCEL_KEYWORDS } from "../lib/seoKeywords";
 
 export const metadata: Metadata = {
-  title: "Parcel Delivery in Delhi NCR — Bogie",
+  title: "Parcel Delivery and Courier in Delhi NCR | Bogie",
   description:
-    "Send a parcel across Delhi NCR with Bogie — doorstep pickup and drop on a two-wheeler, with live tracking and an upfront fare.",
+    "Send parcels up to 20kg across Delhi NCR with live delivery tracking. Parcel delivery by Bogie AI Technologies.",
+  keywords: PARCEL_KEYWORDS,
 };
 
 const features = [
@@ -63,6 +65,7 @@ export default function ParcelPage() {
     name: "Bogie Parcel",
     provider: {
       "@type": "Organization",
+      "@id": `${SITE_URL}/#organization`,
       name: "Bogie AI Technologies Pvt Ltd",
       url: SITE_URL,
     },

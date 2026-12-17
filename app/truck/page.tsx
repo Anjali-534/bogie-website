@@ -18,11 +18,13 @@ import TruckSpecCard from "../components/TruckSpecCard";
 import Footer from "../components/Footer";
 import { getServices } from "../lib/api";
 import { SITE_URL } from "../lib/serviceAreas";
+import { TRUCK_KEYWORDS } from "../lib/seoKeywords";
 
 export const metadata: Metadata = {
-  title: "Truck Booking & Logistics in Delhi NCR — Bogie",
+  title: "Truck Booking in Delhi NCR | Mini Truck and Tempo, Bogie",
   description:
-    "Book a truck in Delhi NCR with Bogie — mini trucks to containers for parcel delivery and logistics, within-city or outstation, with loading add-ons.",
+    "Book mini trucks, tempos and goods vehicles across Delhi NCR with live tracking. Truck booking by Bogie AI Technologies.",
+  keywords: TRUCK_KEYWORDS,
 };
 
 const features = [
@@ -74,6 +76,7 @@ export default async function TruckPage() {
     name: "Bogie Truck",
     provider: {
       "@type": "Organization",
+      "@id": `${SITE_URL}/#organization`,
       name: "Bogie AI Technologies Pvt Ltd",
       url: SITE_URL,
     },

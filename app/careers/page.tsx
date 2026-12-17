@@ -3,11 +3,13 @@ import { PenSquare, Megaphone, CalendarClock } from "lucide-react";
 import AnimatedSection from "../components/AnimatedSection";
 import Footer from "../components/Footer";
 import Contact from "../components/Contact";
+import { CAREERS_KEYWORDS } from "../lib/seoKeywords";
 
 export const metadata: Metadata = {
   title: "Careers at Bogie | Join India's First AI Logistics Startup",
   description:
     "Join Bogie AI Technologies, India's first AI-powered logistics startup — we're hiring Marketing & Social Media interns for our Delhi NCR mobility platform.",
+  keywords: CAREERS_KEYWORDS,
 };
 
 const responsibilities = [

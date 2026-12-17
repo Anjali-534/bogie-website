@@ -4,6 +4,7 @@ import { ArrowRight, BadgeCheck, Clock3, ShieldCheck, Wallet } from "lucide-reac
 import DriverFeatures from "./DriverFeatures";
 import DriverApplyWizard from "./DriverApplyWizard";
 import Footer from "../components/Footer";
+import { DRIVER_PARTNER_KEYWORDS } from "../lib/seoKeywords";
 
 const HERO_VIDEO = "/bogiedriverpartnervideo.mp4";
 
@@ -11,6 +12,7 @@ export const metadata: Metadata = {
   title: "Become a Driver Partner with Bogie",
   description:
     "Join Bogie as a driver partner, earn on your own schedule, and grow with trusted ride and logistics bookings in Delhi NCR.",
+  keywords: DRIVER_PARTNER_KEYWORDS,
 };
 
 const benefits = [
