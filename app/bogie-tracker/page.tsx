@@ -18,12 +18,17 @@ import TrackerPricing from "./TrackerPricing";
 import Partners from "./Partners";
 import { SITE_URL } from "../lib/serviceAreas";
 import { TRACKER_PAGE_KEYWORDS } from "../lib/seoKeywords";
+import { ogMeta } from "../lib/seo";
+
+const PAGE_TITLE = "Bogie Tracker — Shipment & Fleet Tracking Software (SaaS)";
+const PAGE_DESCRIPTION =
+  "Live shipment tracking, multi-drop trips, driver links and delivery confirmation for businesses. Dispatch tracking SaaS by Bogie AI Technologies, Delhi NCR.";
 
 export const metadata: Metadata = {
-  title: "Bogie Tracker — Shipment & Fleet Tracking Software (SaaS)",
-  description:
-    "Live shipment tracking, multi-drop trips, driver links and delivery confirmation for businesses. Dispatch tracking SaaS by Bogie AI Technologies, Delhi NCR.",
+  title: PAGE_TITLE,
+  description: PAGE_DESCRIPTION,
   keywords: TRACKER_PAGE_KEYWORDS,
+  ...ogMeta({ title: PAGE_TITLE, description: PAGE_DESCRIPTION, path: "/bogie-tracker" }),
 };
 
 const softwareAppJsonLd = {

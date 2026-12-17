@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { SITE_URL } from "./lib/serviceAreas";
 import { HOME_KEYWORDS } from "./lib/seoKeywords";
+import { ogMeta } from "./lib/seo";
 import Hero from "./components/Hero";
 import About from "./components/About";
 import Stats from "./components/Stats";
@@ -13,11 +14,15 @@ import TrackerCta from "./components/TrackerCta";
 import Contact from "./components/Contact";
 import Footer from "./components/Footer";
 
+const PAGE_TITLE = "Bogie — Cab, Truck, Parcel & Ambulance Platform | Delhi NCR";
+const PAGE_DESCRIPTION =
+  "Bogie AI Technologies builds mobility & logistics software: cab, truck, parcel & ambulance booking, plus Bogie Tracker, a shipment tracking SaaS for businesses.";
+
 export const metadata: Metadata = {
-  title: "Bogie — Cab, Truck, Parcel & Ambulance Platform | Delhi NCR",
-  description:
-    "Bogie AI Technologies builds mobility & logistics software: cab, truck, parcel & ambulance booking, plus Bogie Tracker, a shipment tracking SaaS for businesses.",
+  title: PAGE_TITLE,
+  description: PAGE_DESCRIPTION,
   keywords: HOME_KEYWORDS,
+  ...ogMeta({ title: PAGE_TITLE, description: PAGE_DESCRIPTION, path: "/" }),
 };
 
 const orgJsonLd = {

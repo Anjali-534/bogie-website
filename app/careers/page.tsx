@@ -4,12 +4,17 @@ import AnimatedSection from "../components/AnimatedSection";
 import Footer from "../components/Footer";
 import Contact from "../components/Contact";
 import { CAREERS_KEYWORDS } from "../lib/seoKeywords";
+import { ogMeta } from "../lib/seo";
+
+const PAGE_TITLE = "Careers at Bogie | Marketing & Social Media Internships";
+const PAGE_DESCRIPTION =
+  "Join Bogie AI Technologies, a Delhi NCR technology company building mobility and logistics software. We're hiring Marketing & Social Media interns.";
 
 export const metadata: Metadata = {
-  title: "Careers at Bogie | Marketing & Social Media Internships",
-  description:
-    "Join Bogie AI Technologies, a Delhi NCR technology company building mobility and logistics software. We're hiring Marketing & Social Media interns.",
+  title: PAGE_TITLE,
+  description: PAGE_DESCRIPTION,
   keywords: CAREERS_KEYWORDS,
+  ...ogMeta({ title: PAGE_TITLE, description: PAGE_DESCRIPTION, path: "/careers" }),
 };
 
 const responsibilities = [

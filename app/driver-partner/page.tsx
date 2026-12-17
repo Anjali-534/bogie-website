@@ -5,14 +5,19 @@ import DriverFeatures from "./DriverFeatures";
 import DriverApplyWizard from "./DriverApplyWizard";
 import Footer from "../components/Footer";
 import { DRIVER_PARTNER_KEYWORDS } from "../lib/seoKeywords";
+import { ogMeta } from "../lib/seo";
 
 const HERO_VIDEO = "/bogiedriverpartnervideo.mp4";
 
+const PAGE_TITLE = "Become a Driver Partner with Bogie";
+const PAGE_DESCRIPTION =
+  "Join Bogie as a driver partner, earn on your own schedule, and grow with trusted ride and logistics bookings in Delhi NCR.";
+
 export const metadata: Metadata = {
-  title: "Become a Driver Partner with Bogie",
-  description:
-    "Join Bogie as a driver partner, earn on your own schedule, and grow with trusted ride and logistics bookings in Delhi NCR.",
+  title: PAGE_TITLE,
+  description: PAGE_DESCRIPTION,
   keywords: DRIVER_PARTNER_KEYWORDS,
+  ...ogMeta({ title: PAGE_TITLE, description: PAGE_DESCRIPTION, path: "/driver-partner" }),
 };
 
 const benefits = [

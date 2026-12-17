@@ -7,6 +7,7 @@ import { CookieConsentProvider } from "./lib/CookieConsentContext";
 import Navbar from "./components/Navbar";
 import CookieConsentBanner from "./components/CookieConsentBanner";
 import GoogleAnalytics from "./components/GoogleAnalytics";
+import { SITE_URL } from "./lib/serviceAreas";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -19,6 +20,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: "Bogie — Truck, Parcel,Cab & Ambulance App in Delhi NCR",
   description:
     "Bogie is Delhi NCR's ride hailing and logistics app — book cabs, trucks, and zero-commission ambulances in one place, with live tracking and upfront fares.",

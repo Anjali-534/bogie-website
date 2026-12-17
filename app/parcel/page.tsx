@@ -13,12 +13,17 @@ import { TrackedLink } from "../components/TrackedLink";
 import Footer from "../components/Footer";
 import { SITE_URL } from "../lib/serviceAreas";
 import { PARCEL_KEYWORDS } from "../lib/seoKeywords";
+import { ogMeta } from "../lib/seo";
+
+const PAGE_TITLE = "Parcel Delivery and Courier in Delhi NCR | Bogie";
+const PAGE_DESCRIPTION =
+  "Send parcels up to 20kg across Delhi NCR with live delivery tracking. Parcel delivery by Bogie AI Technologies.";
 
 export const metadata: Metadata = {
-  title: "Parcel Delivery and Courier in Delhi NCR | Bogie",
-  description:
-    "Send parcels up to 20kg across Delhi NCR with live delivery tracking. Parcel delivery by Bogie AI Technologies.",
+  title: PAGE_TITLE,
+  description: PAGE_DESCRIPTION,
   keywords: PARCEL_KEYWORDS,
+  ...ogMeta({ title: PAGE_TITLE, description: PAGE_DESCRIPTION, path: "/parcel" }),
 };
 
 const features = [

@@ -7,13 +7,18 @@ import Footer from "../components/Footer";
 import Services from "../components/Services";
 import TechPlatform from "../components/TechPlatform";
 import { ABOUT_KEYWORDS } from "../lib/seoKeywords";
+import { ogMeta } from "../lib/seo";
+
+const PAGE_TITLE = "About Bogie AI Technologies | Meet Anjali Aggarwal & Team";
+const PAGE_DESCRIPTION =
+  "Bogie AI Technologies Pvt. Ltd. is a Delhi NCR tech company building SaaS and platform products for mobility and logistics. Meet co-founder Anjali Aggarwal.";
 
 export const metadata: Metadata = {
-  title: "About Bogie AI Technologies | Meet Anjali Aggarwal & Team",
-  description:
-    "Bogie AI Technologies Pvt. Ltd. is a Delhi NCR tech company building SaaS and platform products for mobility and logistics. Meet co-founder Anjali Aggarwal.",
+  title: PAGE_TITLE,
+  description: PAGE_DESCRIPTION,
   keywords: ABOUT_KEYWORDS,
   alternates: { canonical: "https://bogie.in/about" },
+  ...ogMeta({ title: PAGE_TITLE, description: PAGE_DESCRIPTION, path: "/about" }),
 };
 
 const ORG_ID = "https://bogie.in/#organization";

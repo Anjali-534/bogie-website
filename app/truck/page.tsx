@@ -19,12 +19,17 @@ import Footer from "../components/Footer";
 import { getServices } from "../lib/api";
 import { SITE_URL } from "../lib/serviceAreas";
 import { TRUCK_KEYWORDS } from "../lib/seoKeywords";
+import { ogMeta } from "../lib/seo";
+
+const PAGE_TITLE = "Truck Booking in Delhi NCR | Mini Truck and Tempo, Bogie";
+const PAGE_DESCRIPTION =
+  "Book mini trucks, tempos and goods vehicles across Delhi NCR with live tracking. Truck booking by Bogie AI Technologies.";
 
 export const metadata: Metadata = {
-  title: "Truck Booking in Delhi NCR | Mini Truck and Tempo, Bogie",
-  description:
-    "Book mini trucks, tempos and goods vehicles across Delhi NCR with live tracking. Truck booking by Bogie AI Technologies.",
+  title: PAGE_TITLE,
+  description: PAGE_DESCRIPTION,
   keywords: TRUCK_KEYWORDS,
+  ...ogMeta({ title: PAGE_TITLE, description: PAGE_DESCRIPTION, path: "/truck" }),
 };
 
 const features = [

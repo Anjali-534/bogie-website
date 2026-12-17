@@ -17,12 +17,17 @@ import NearbyHospitals from "./NearbyHospitals";
 import { getServices } from "../lib/api";
 import { SITE_URL } from "../lib/serviceAreas";
 import { AMBULANCE_KEYWORDS } from "../lib/seoKeywords";
+import { ogMeta } from "../lib/seo";
+
+const PAGE_TITLE = "Ambulance Booking in Delhi NCR | Zero Commission, Bogie";
+const PAGE_DESCRIPTION =
+  "Book an ambulance in Delhi NCR: free rides via registered NGOs or paid BLS/ALS ambulances from partner hospitals. Zero commission. Emergency: call 108.";
 
 export const metadata: Metadata = {
-  title: "Ambulance Booking in Delhi NCR | Zero Commission, Bogie",
-  description:
-    "Book an ambulance in Delhi NCR: free rides via registered NGOs or paid BLS/ALS ambulances from partner hospitals. Zero commission. Emergency: call 108.",
+  title: PAGE_TITLE,
+  description: PAGE_DESCRIPTION,
   keywords: AMBULANCE_KEYWORDS,
+  ...ogMeta({ title: PAGE_TITLE, description: PAGE_DESCRIPTION, path: "/ambulance" }),
 };
 
 const heroBullets = [

@@ -17,12 +17,17 @@ import { getServices } from "../lib/api";
 import { SITE_URL } from "../lib/serviceAreas";
 import { CAB_COMING_SOON } from "../lib/featureFlags";
 import { CAB_KEYWORDS } from "../lib/seoKeywords";
+import { ogMeta } from "../lib/seo";
+
+const PAGE_TITLE = "Cab Booking in Delhi NCR | Bogie, Launching 2027";
+const PAGE_DESCRIPTION =
+  "Cab booking for Delhi, Noida, Ghaziabad and Faridabad with live ride tracking, from Bogie AI Technologies. Launching 2027.";
 
 export const metadata: Metadata = {
-  title: "Cab Booking in Delhi NCR | Bogie, Launching 2027",
-  description:
-    "Cab booking for Delhi, Noida, Ghaziabad and Faridabad with live ride tracking, from Bogie AI Technologies. Launching 2027.",
+  title: PAGE_TITLE,
+  description: PAGE_DESCRIPTION,
   keywords: CAB_KEYWORDS,
+  ...ogMeta({ title: PAGE_TITLE, description: PAGE_DESCRIPTION, path: "/cab" }),
 };
 
 const features = [
