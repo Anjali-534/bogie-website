@@ -1,7 +1,8 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import Image from "next/image";
+import { useEffect, useState, type CSSProperties } from "react";
+import { preload } from "react-dom";
+import Image, { getImageProps } from "next/image";
 import { motion, AnimatePresence } from "motion/react";
 import { LAUNCHED } from "../lib/launch";
 import { track } from "../lib/analytics";
@@ -26,6 +27,52 @@ const ROTATE_MS = 5500;
 // Nudge this to shift the focal point of the pre-launch poster (LAUNCHED === false).
 const POSTER_OBJECT_POSITION = "top center";
 
+// Mobile pre-launch poster (below md / 768px). Tune these without touching the
+// desktop constant above. "contain" + "top center" shows the whole portrait
+// poster edge to edge under the navbar; the badge and Play block sit below it
+// (see the spacer in the JSX), so nothing covers the poster's text.
+const MOBILE_POSTER_OBJECT_FIT = "contain";
+const MOBILE_POSTER_OBJECT_POSITION = "top center";
+
+const POSTER_ALT = "Bogie Mobility launching soon in Delhi NCR";
+const DESKTOP_POSTER = { src: "/bogie-coming-soon-desktop.png", width: 1672, height: 941 };
+const MOBILE_POSTER = { src: "/bogie-big-arrival.png", width: 1190, height: 1322 };
+// Must match Tailwind's md breakpoint (48rem = 768px).
+const MOBILE_POSTER_MEDIA = "(max-width: 767.98px)";
+const DESKTOP_POSTER_MEDIA = "(min-width: 768px)";
+
+// Art direction: one <picture>, so each device downloads only its own poster.
+function getPosterProps() {
+  const common = { alt: POSTER_ALT, fill: true, sizes: "100vw" } as const;
+  const { props: desktop } = getImageProps({
+    ...common,
+    src: DESKTOP_POSTER.src,
+    loading: "eager",
+    fetchPriority: "high",
+  });
+  const { props: mobile } = getImageProps({ ...common, src: MOBILE_POSTER.src });
+  const mobileSrc = mobile.src;
+  const mobileSrcSet = mobile.srcSet ?? mobileSrc;
+
+  // Media-scoped preloads: the browser fetches only the one matching the viewport.
+  preload(desktop.src, {
+    as: "image",
+    fetchPriority: "high",
+    media: DESKTOP_POSTER_MEDIA,
+    imageSrcSet: desktop.srcSet,
+    imageSizes: desktop.sizes,
+  });
+  preload(mobileSrc, {
+    as: "image",
+    fetchPriority: "high",
+    media: MOBILE_POSTER_MEDIA,
+    imageSrcSet: mobile.srcSet,
+    imageSizes: mobile.sizes,
+  });
+
+  return { desktop, mobileSrcSet };
+}
+
 export default function Hero() {
   const [active, setActive] = useState(0);
   const [paused, setPaused] = useState(false);
@@ -40,6 +87,7 @@ export default function Hero() {
   }, [paused]);
 
   const Current = slides[active];
+  const poster = LAUNCHED ? null : getPosterProps();
 
   return (
     <section
@@ -73,15 +121,29 @@ export default function Hero() {
           </AnimatePresence>
         ) : (
           <div className="absolute inset-x-0 bottom-0 top-16 overflow-hidden">
-            <Image
-              src="/Coming Soon_ Fleet Reveal at Sunrise.png"
-              alt="Bogie Mobility launching soon in Delhi NCR"
-              fill
-              priority
-              className="object-cover"
-              style={{ objectPosition: POSTER_OBJECT_POSITION }}
-              sizes="100vw"
-            />
+            {poster && (
+              <picture>
+                <source
+                  media={MOBILE_POSTER_MEDIA}
+                  srcSet={poster.mobileSrcSet}
+                  width={MOBILE_POSTER.width}
+                  height={MOBILE_POSTER.height}
+                />
+                <img
+                  {...poster.desktop}
+                  alt={POSTER_ALT}
+                  className="[object-fit:var(--poster-fit-mobile)] [object-position:var(--poster-position-mobile)] md:object-cover md:[object-position:var(--poster-position)]"
+                  style={
+                    {
+                      ...poster.desktop.style,
+                      "--poster-fit-mobile": MOBILE_POSTER_OBJECT_FIT,
+                      "--poster-position-mobile": MOBILE_POSTER_OBJECT_POSITION,
+                      "--poster-position": POSTER_OBJECT_POSITION,
+                    } as CSSProperties
+                  }
+                />
+              </picture>
+            )}
           </div>
         )}
       </div>
@@ -100,7 +162,23 @@ export default function Hero() {
         </>
       )}
 
-      <div className="relative px-4 pb-14 pt-32 sm:px-6 sm:pb-20 lg:px-8 lg:pr-16">
+      {/* Mobile only: reserves the navbar offset + the portrait poster's height,
+          so the badge and Play block below start under the poster, not on it. */}
+      {!LAUNCHED && (
+        <div
+          aria-hidden="true"
+          className="mt-16 w-full shrink-0 md:hidden"
+          style={{ aspectRatio: `${MOBILE_POSTER.width} / ${MOBILE_POSTER.height}` }}
+        />
+      )}
+
+      <div
+        className={
+          LAUNCHED
+            ? "relative px-4 pb-14 pt-32 sm:px-6 sm:pb-20 lg:px-8 lg:pr-16"
+            : "relative px-4 pb-14 pt-6 sm:px-6 sm:pb-20 md:pt-32 lg:px-8 lg:pr-16"
+        }
+      >
         <div className="max-w-xl text-left">
           <span className="inline-flex items-center gap-2 rounded-full bg-primary-light px-4 py-1.5 text-xs font-semibold text-primary-dark">
             {LAUNCHED ? "Now live across Delhi NCR" : "Launching soon in Delhi NCR"}
