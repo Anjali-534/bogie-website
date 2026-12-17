@@ -6,9 +6,9 @@ import Contact from "../components/Contact";
 import { CAREERS_KEYWORDS } from "../lib/seoKeywords";
 
 export const metadata: Metadata = {
-  title: "Careers at Bogie | Join India's First AI Logistics Startup",
+  title: "Careers at Bogie | Marketing & Social Media Internships",
   description:
-    "Join Bogie AI Technologies, India's first AI-powered logistics startup — we're hiring Marketing & Social Media interns for our Delhi NCR mobility platform.",
+    "Join Bogie AI Technologies, a Delhi NCR technology company building mobility and logistics software. We're hiring Marketing & Social Media interns.",
   keywords: CAREERS_KEYWORDS,
 };
 
