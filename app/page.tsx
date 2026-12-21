@@ -14,9 +14,9 @@ import TrackerCta from "./components/TrackerCta";
 import Contact from "./components/Contact";
 import Footer from "./components/Footer";
 
-const PAGE_TITLE = "Bogie — Cab, Truck, Parcel & Ambulance Platform | Delhi NCR";
+const PAGE_TITLE = "Bogie — Cab, Truck, Parcel & Ambulance App | Launching 2027";
 const PAGE_DESCRIPTION =
-  "Bogie AI Technologies builds mobility & logistics software: cab, truck, parcel & ambulance booking, plus Bogie Tracker, a shipment tracking SaaS for businesses.";
+  "Bogie AI Technologies is building one app for cab, truck, parcel and ambulance booking in Delhi NCR, launching 2027. Also: Bogie Tracker, a tracking SaaS.";
 
 export const metadata: Metadata = {
   title: PAGE_TITLE,
@@ -34,7 +34,7 @@ const orgJsonLd = {
   legalName: "Bogie AI Technologies Pvt. Ltd.",
   url: SITE_URL,
   description:
-    "Bogie AI Technologies Pvt. Ltd. is a Delhi NCR technology company building SaaS and platform products for mobility and logistics: cab, truck, parcel and ambulance services, and Bogie Tracker.",
+    "Bogie AI Technologies Pvt. Ltd. is a Delhi NCR technology company building SaaS and platform products for mobility and logistics: cab, truck, parcel and ambulance services, and Bogie Tracker. Bogie's consumer app for cab, truck, parcel and ambulance booking launches in 2027.",
   areaServed: "Delhi NCR",
   knowsAbout: [
     "Logistics software",

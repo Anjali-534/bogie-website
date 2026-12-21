@@ -72,6 +72,10 @@ export const HOME_KEYWORDS = mergeKeywords(ALL_KEYWORDS, [
   "truck booking Delhi NCR",
   "ambulance booking Delhi NCR",
   "parcel delivery Delhi NCR",
+  "Bogie launching 2027",
+  "Bogie app launch",
+  "Bogie app launch date",
+  "Bogie 2027",
 ]);
 
 export const ABOUT_KEYWORDS = mergeKeywords(COMPANY_KEYWORDS, [
@@ -87,6 +91,7 @@ export const ABOUT_KEYWORDS = mergeKeywords(COMPANY_KEYWORDS, [
   "made in India software",
   "logistics platform",
   "mobility platform",
+  "Bogie launching 2027",
 ]);
 
 export const TRACKER_PAGE_KEYWORDS = mergeKeywords(TRACKER_KEYWORDS, [
@@ -128,6 +133,7 @@ export const CAB_KEYWORDS = [
   "local cab booking",
   "hourly cab rental Delhi",
   "Bogie cab",
+  "Bogie cab launch 2027",
   "कैब बुकिंग दिल्ली",
   "टैक्सी बुकिंग दिल्ली",
 ];

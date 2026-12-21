@@ -11,7 +11,7 @@ import { ogMeta } from "../lib/seo";
 
 const PAGE_TITLE = "About Bogie AI Technologies | Meet Anjali Aggarwal & Team";
 const PAGE_DESCRIPTION =
-  "Bogie AI Technologies Pvt. Ltd. is a Delhi NCR tech company building SaaS and platform products for mobility and logistics. Meet co-founder Anjali Aggarwal.";
+  "Delhi NCR tech company building SaaS and mobility software. Bogie, our cab, truck, parcel and ambulance app, launches in 2027. Meet co-founder Anjali Aggarwal.";
 
 export const metadata: Metadata = {
   title: PAGE_TITLE,
