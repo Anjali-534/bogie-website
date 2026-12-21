@@ -29,7 +29,7 @@ const services = [
       "Doorstep pickup & drop",
       "Live tracking, upfront fares",
     ],
-    infoHref: "/truck",
+    infoHref: "/parcel",
     bookHref: "/book/truck",
     badge: null,
     comingSoon: false,

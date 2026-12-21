@@ -36,7 +36,7 @@ const companyLinks = [
 const serviceLinks = [
   { href: "/cab", label: "Cab", icon: Car },
   { href: "/truck", label: "Truck", icon: Truck },
-  { href: "/truck", label: "Parcel", icon: Package },
+  { href: "/parcel", label: "Parcel", icon: Package },
   { href: "/ambulance", label: "Ambulance", icon: Ambulance },
   { href: "/fare-estimator", label: "Fare Estimator", icon: Calculator },
 ];
