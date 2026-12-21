@@ -36,7 +36,7 @@ const MOBILE_POSTER_OBJECT_POSITION = "top center";
 
 const POSTER_ALT = "Bogie Mobility launching soon in Delhi NCR";
 const DESKTOP_POSTER = { src: "/bogie-coming-soon-desktop.png", width: 1672, height: 941 };
-const MOBILE_POSTER = { src: "/bogie-big-arrival.png", width: 1190, height: 1322 };
+const MOBILE_POSTER = { src: "/bogie-big-arrival.webp", width: 1190, height: 1322 };
 // Must match Tailwind's md breakpoint (48rem = 768px).
 const MOBILE_POSTER_MEDIA = "(max-width: 767.98px)";
 const DESKTOP_POSTER_MEDIA = "(min-width: 768px)";
