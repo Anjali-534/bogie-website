@@ -19,7 +19,7 @@ import Footer from "../components/Footer";
 import { getServices } from "../lib/api";
 import { SITE_URL } from "../lib/serviceAreas";
 import { TRUCK_KEYWORDS } from "../lib/seoKeywords";
-import { ogMeta } from "../lib/seo";
+import { breadcrumbJsonLd, ogMeta } from "../lib/seo";
 
 const PAGE_TITLE = "Truck Booking in Delhi NCR | Mini Truck and Tempo, Bogie";
 const PAGE_DESCRIPTION =
@@ -104,6 +104,10 @@ export default async function TruckPage() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd("Truck Booking", "/truck")) }}
       />
       <main>
         <section className="relative overflow-hidden pt-32 pb-16 sm:pt-40 sm:pb-20 lg:pb-24">

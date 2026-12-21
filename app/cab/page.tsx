@@ -17,7 +17,7 @@ import { getServices } from "../lib/api";
 import { SITE_URL } from "../lib/serviceAreas";
 import { CAB_COMING_SOON } from "../lib/featureFlags";
 import { CAB_KEYWORDS } from "../lib/seoKeywords";
-import { ogMeta } from "../lib/seo";
+import { breadcrumbJsonLd, ogMeta } from "../lib/seo";
 
 const PAGE_TITLE = "Cab Booking in Delhi NCR | Bogie, Launching 2027";
 const PAGE_DESCRIPTION =
@@ -90,6 +90,10 @@ export default async function CabPage() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd("Cab Booking", "/cab")) }}
       />
       <main>
         <section className="relative isolate flex min-h-[600px] flex-col justify-end overflow-hidden sm:min-h-[680px] lg:min-h-[760px]">

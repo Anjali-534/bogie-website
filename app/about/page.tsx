@@ -7,7 +7,7 @@ import Footer from "../components/Footer";
 import Services from "../components/Services";
 import TechPlatform from "../components/TechPlatform";
 import { ABOUT_KEYWORDS } from "../lib/seoKeywords";
-import { ogMeta } from "../lib/seo";
+import { breadcrumbJsonLd, ogMeta } from "../lib/seo";
 
 const PAGE_TITLE = "About Bogie AI Technologies | Meet Anjali Aggarwal & Team";
 const PAGE_DESCRIPTION =
@@ -117,6 +117,10 @@ export default function AboutPage() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(teamJsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd("About", "/about")) }}
       />
       <main>
         <section className="relative aspect-[3/2] w-full max-w-[100vw] overflow-hidden bg-neutral-100">

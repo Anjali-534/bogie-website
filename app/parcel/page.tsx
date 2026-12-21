@@ -13,7 +13,7 @@ import { TrackedLink } from "../components/TrackedLink";
 import Footer from "../components/Footer";
 import { SITE_URL } from "../lib/serviceAreas";
 import { PARCEL_KEYWORDS } from "../lib/seoKeywords";
-import { ogMeta } from "../lib/seo";
+import { breadcrumbJsonLd, ogMeta } from "../lib/seo";
 
 const PAGE_TITLE = "Parcel Delivery and Courier in Delhi NCR | Bogie";
 const PAGE_DESCRIPTION =
@@ -83,6 +83,10 @@ export default function ParcelPage() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd("Parcel Delivery", "/parcel")) }}
       />
       <main>
         <section className="relative isolate flex min-h-[600px] flex-col justify-end overflow-hidden sm:min-h-[680px] lg:min-h-[760px]">

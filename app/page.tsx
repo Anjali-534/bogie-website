@@ -49,12 +49,28 @@ const orgJsonLd = {
   ],
 };
 
+// Lets Google show the site name "Bogie" instead of the bare domain.
+const websiteJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "@id": "https://bogie.in/#website",
+  url: SITE_URL,
+  name: "Bogie",
+  alternateName: ["Bogie AI Technologies", "bogie.in"],
+  publisher: { "@id": "https://bogie.in/#organization" },
+  inLanguage: "en-IN",
+};
+
 export default function Home() {
   return (
     <>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(orgJsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd) }}
       />
       <main className="flex-1">
         <Hero />

@@ -8,6 +8,18 @@ const OG_IMAGE = {
   alt: "Bogie AI Technologies",
 };
 
+// BreadcrumbList JSON-LD (Home > page) for a top-level page.
+export function breadcrumbJsonLd(name: string, path: string) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
+      { "@type": "ListItem", position: 2, name, item: `${SITE_URL}${path}` },
+    ],
+  };
+}
+
 // Full OpenGraph + Twitter card metadata for a page. Next.js does not merge
 // openGraph/twitter with a parent segment's values: a page that sets its own
 // openGraph loses the parent's images. So every page gets the complete

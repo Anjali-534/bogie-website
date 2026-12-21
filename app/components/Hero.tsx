@@ -180,6 +180,14 @@ export default function Hero() {
         }
       >
         <div className="max-w-xl text-left">
+          {/* The pre-launch poster carries its text as an image, so give the
+              page a real heading for search engines and screen readers. */}
+          {!LAUNCHED && (
+            <h1 className="sr-only">
+              Bogie AI Technologies: cab, truck, parcel and ambulance app for
+              Delhi NCR, launching 2027
+            </h1>
+          )}
           <span className="inline-flex items-center gap-2 rounded-full bg-primary-light px-4 py-1.5 text-xs font-semibold text-primary-dark">
             {LAUNCHED ? "Now live across Delhi NCR" : "Launching soon in Delhi NCR"}
           </span>

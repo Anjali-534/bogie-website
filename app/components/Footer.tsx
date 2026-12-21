@@ -136,7 +136,7 @@ const companyLinks = [
 const quickLinks = [
   { label: "Cab", href: "/cab" },
   { label: "Truck", href: "/truck" },
-  { label: "Parcel", href: "/truck" },
+  { label: "Parcel", href: "/parcel" },
   { label: "Ambulance", href: "/ambulance" },
   { label: "Fare Estimator", href: "/fare-estimator" },
   { label: "Bogie Tracker", href: "/bogie-tracker" },

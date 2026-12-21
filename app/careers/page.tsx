@@ -4,7 +4,7 @@ import AnimatedSection from "../components/AnimatedSection";
 import Footer from "../components/Footer";
 import Contact from "../components/Contact";
 import { CAREERS_KEYWORDS } from "../lib/seoKeywords";
-import { ogMeta } from "../lib/seo";
+import { breadcrumbJsonLd, ogMeta } from "../lib/seo";
 
 const PAGE_TITLE = "Careers at Bogie | Marketing & Social Media Internships";
 const PAGE_DESCRIPTION =
@@ -35,6 +35,10 @@ const responsibilities = [
 export default function CareersPage() {
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd("Careers", "/careers")) }}
+      />
       <main>
         <section className="bg-cream pt-32 pb-16 sm:pt-40 sm:pb-20">
           <div className="mx-auto max-w-3xl px-4 text-center sm:px-6 lg:px-8">

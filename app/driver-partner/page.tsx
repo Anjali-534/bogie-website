@@ -5,7 +5,7 @@ import DriverFeatures from "./DriverFeatures";
 import DriverApplyWizard from "./DriverApplyWizard";
 import Footer from "../components/Footer";
 import { DRIVER_PARTNER_KEYWORDS } from "../lib/seoKeywords";
-import { ogMeta } from "../lib/seo";
+import { breadcrumbJsonLd, ogMeta } from "../lib/seo";
 
 const HERO_VIDEO = "/bogiedriverpartnervideo.mp4";
 
@@ -41,6 +41,10 @@ const benefits = [
 export default function DriverPartnerPage() {
   return (
     <main className="min-h-screen bg-cream pt-24">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd("Driver Partner", "/driver-partner")) }}
+      />
       <section className="relative isolate flex min-h-[600px] flex-col justify-center overflow-hidden sm:min-h-[680px] lg:min-h-[760px]">
         <div className="absolute inset-0 -z-20">
           <video

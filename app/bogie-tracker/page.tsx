@@ -18,7 +18,7 @@ import TrackerPricing from "./TrackerPricing";
 import Partners from "./Partners";
 import { SITE_URL } from "../lib/serviceAreas";
 import { TRACKER_PAGE_KEYWORDS } from "../lib/seoKeywords";
-import { ogMeta } from "../lib/seo";
+import { breadcrumbJsonLd, ogMeta } from "../lib/seo";
 
 const PAGE_TITLE = "Bogie Tracker — Shipment & Fleet Tracking Software (SaaS)";
 const PAGE_DESCRIPTION =
@@ -120,6 +120,10 @@ export default function BogieTrackerPage() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(softwareAppJsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd("Bogie Tracker", "/bogie-tracker")) }}
       />
       <main>
          
