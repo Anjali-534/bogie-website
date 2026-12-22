@@ -44,6 +44,7 @@ const orgJsonLd = {
     "Software as a Service",
   ],
   sameAs: [
+    "https://www.linkedin.com/company/bogie-ai-technologies-pvt-ltd/",
     "https://www.facebook.com/profile.php?id=61593835924412",
     "https://www.youtube.com/@bogieIndia",
   ],

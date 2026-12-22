@@ -118,13 +118,19 @@ const anjaliLinks = [
   { name: "Portfolio", href: "https://my-portfolio-chi-sooty-11.vercel.app/", Icon: Globe },
 ];
 
+// Official Bogie profiles. An entry with an empty href is not rendered;
+// fill in the URL to bring its icon back.
 const socialLinks = [
-  { name: "Instagram", href: "#", Icon: InstagramIcon },
+  { name: "Instagram", href: "", Icon: InstagramIcon },
   { name: "Facebook", href: "https://www.facebook.com/profile.php?id=61593835924412", Icon: FacebookIcon },
-  { name: "X (Twitter)", href: "#", Icon: X },
-  { name: "LinkedIn", href: "#", Icon: LinkedInIcon },
+  { name: "X (Twitter)", href: "", Icon: X },
+  { name: "LinkedIn", href: "https://www.linkedin.com/company/bogie-ai-technologies-pvt-ltd/", Icon: LinkedInIcon },
   { name: "YouTube", href: "https://www.youtube.com/@bogieIndia", Icon: YouTubeIcon },
-];
+].filter((l) => l.href);
+
+const followLinks = socialLinks.filter((l) =>
+  ["LinkedIn", "YouTube", "Facebook"].includes(l.name),
+);
 
 const companyLinks = [
   { label: "About Us", href: "/about" },
@@ -245,6 +251,21 @@ export default function Footer() {
                 <WhatsAppIcon className="h-4 w-4" />
                 Chat on WhatsApp
               </a>
+              <p className="flex flex-wrap items-center gap-x-3 text-neutral-600">
+                <span>Follow Bogie:</span>
+                {followLinks.map(({ name, href }) => (
+                  <a
+                    key={name}
+                    href={href}
+                    target="_blank"
+                    rel="noopener noreferrer me"
+                    aria-label={`Bogie AI Technologies on ${name}`}
+                    className="text-sm transition-colors hover:text-primary"
+                  >
+                    {name}
+                  </a>
+                ))}
+              </p>
             </div>
           </div>
 
@@ -362,12 +383,13 @@ export default function Footer() {
               <a
                 key={name}
                 href={href}
-                target={href.startsWith("http") ? "_blank" : undefined}
+                target="_blank"
                 rel="noopener noreferrer me"
                 aria-label={`Bogie AI Technologies on ${name}`}
                 className="flex h-7 w-7 items-center justify-center rounded-full bg-white text-neutral-600 ring-1 ring-cream-line transition-colors hover:bg-primary hover:text-white hover:ring-primary"
               >
                 <Icon className="h-3.5 w-3.5" />
+                <span className="sr-only">{name}</span>
               </a>
             ))}
           </div>
